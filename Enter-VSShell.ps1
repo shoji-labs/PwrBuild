@@ -2,6 +2,10 @@
 param(
   [Parameter(Mandatory=$false)][String]$vsVersion = "Enterprise",
   [Parameter(Mandatory=$false)][String]$vsYear = "18",
+  # Default to the machine's native toolchain. Enter-VsDevShell otherwise defaults
+  # to x86 host/target, which on ARM64/x64 picks the (emulated) x86 compiler.
+  [String]$HostArch = $(switch ($env:PROCESSOR_ARCHITECTURE) { 'ARM64' { 'arm64' } 'AMD64' { 'amd64' } default { 'x86' } }),
+  [String]$Arch = $HostArch,
   $vsWhere = "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe"
 )
 
@@ -91,7 +95,8 @@ if (($__platform) -eq 'Windows' -and (Test-Path $vsWhere)) {
   $vsInstallerDir = Split-Path $vsWhere -Parent
   $env:PATH = "$vsInstallerDir$([IO.Path]::PathSeparator)$env:PATH"
   Write-Verbose "Temporarily added $vsInstallerDir to PATH for devshell init"
-  Enter-VsDevShell -VsInstallPath $vsVerPath -SkipAutomaticLocation | Write-Verbose
+  Write-Verbose "Initializing dev shell with -arch=$Arch -host_arch=$HostArch"
+  Enter-VsDevShell -VsInstallPath $vsVerPath -SkipAutomaticLocation -DevCmdArguments "-arch=$Arch -host_arch=$HostArch" | Write-Verbose
 
   Write-Host "DevShell:${env:VSCMD_VER}"
 } else {
