@@ -61,6 +61,33 @@ build 2>&1 | Out-String
 This is a deliberate exception to the general rule that tool output must be piped
 through `Out-String` to be visible.
 
+## Progress and errors come from the `.vs\` logs, not the console
+
+The terminal logger redraws one live status area and prints almost nothing
+else, and a redirected build (`*> file`, a background job) gets minimal console
+output that can sit unchanged for minutes while the build runs. So the console
+is never the source for "how far is it" or "what failed". Every build under a
+repo with a `Directory.Build.rsp` also writes,
+next to that file:
+
+| File | Contents | Use |
+|---|---|---|
+| `.vs\build<suffix>.log` | Diagnostic log, written continuously | Progress: its last line is what MSBuild is doing now |
+| `.vs\build<suffix>.err` | Errors only | First stop for "why did it fail" |
+| `.vs\build<suffix>.wrn` | Warnings only | |
+| `.vs\build<suffix>.binlog` | Everything | Replay or `Open-LastBinLog` when the others are not enough |
+
+`<suffix>` is `$env:BUILD_LOG_SUFFIX` (empty by default; scripts such as
+`Test-Samples.ps1` set one per build).
+
+- To show progress, print the last line of `.vs\build.log`
+  (`Get-Content .vs\build.log -Tail 1`), never the console log.
+- For Oscar to watch, open a window through the port-24 interactive session
+  (a window started from the MCP session is invisible) that
+  prints that one line every few seconds, one line after the other: no
+  `Clear-Host`, no redraw. Selecting text in a console window pauses it until Esc.
+- For errors, read the newest non-empty `.vs\build*.err`.
+
 ## Environment variables
 
 ```powershell
