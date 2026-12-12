@@ -81,7 +81,7 @@ CmdletsToExport = @()
 AliasesToExport = 'goerror', 'build', 'dpb', 'Deploy-ProjectBuild', 'Enter-VsShell',
                'test-build', 'devenv', 'msbuild', 'deployapprecipe', 'Get-BuildErrors',
                'Get-RepoRoot', 'Open-LastBinLog', 'Confirm-DevMode', 'Setup-DevMode',
-               'Edit-File', 'ef'
+               'Edit-File', 'ef', 'New-BuildResponseFile'
 
 # DSC resources to export from this module
 # DscResourcesToExport = @()

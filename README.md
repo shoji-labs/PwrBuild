@@ -144,6 +144,7 @@ Invoke-OnWindowsIfWsl  # at the top of any script that requires Windows tooling
 | `Setup-DevMode` | Enable Windows Developer Mode (admin) |
 | `test-build` | Run incremental build benchmarks |
 | `Open-LastBinLog` | Open the last build `.binlog` in a viewer |
+| `New-BuildResponseFile` | Put `Directory.Build.rsp` at the repo root: every build writes its logs to `.vs` |
 
 ## See Also
 

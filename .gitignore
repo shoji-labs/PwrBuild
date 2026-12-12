@@ -350,3 +350,6 @@ MigrationBackup/
 .ionide/
 
 .claude
+
+# The build response file template is part of the module
+!Directory.Build.rsp

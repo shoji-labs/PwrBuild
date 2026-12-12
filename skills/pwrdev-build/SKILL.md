@@ -29,6 +29,7 @@ there, not in a subdirectory.
 | `Confirm-DevMode` / `Setup-DevMode` | Check / enable Windows Developer Mode |
 | `test-build` | Incremental build benchmarks |
 | `Open-LastBinLog` | Open the last `.binlog` in a viewer |
+| `New-BuildResponseFile` | Put `Directory.Build.rsp` (from `Templates\`) at the repo root and ignore `.vs` |
 | `Invoke-OnWindowsIfWsl` | Re-invoke a script on the Windows side from WSL |
 
 ```powershell
@@ -76,6 +77,8 @@ next to that file:
 | `.vs\build<suffix>.err` | Errors only | First stop for "why did it fail" |
 | `.vs\build<suffix>.wrn` | Warnings only | |
 | `.vs\build<suffix>.binlog` | Everything | Replay or `Open-LastBinLog` when the others are not enough |
+
+A repo gets the file from `New-BuildResponseFile`. With it, a plain `dotnet build`, `test` or `pack` writes `.vs\build.log`, `.err`, `.wrn` and one `build.<date-time>.binlog` per build. `build` itself passes `-noautoresponse` and its own log arguments unless `-enableAutoResponse` is given.
 
 `<suffix>` is `$env:BUILD_LOG_SUFFIX` (empty by default; scripts such as
 `Test-Samples.ps1` set one per build).

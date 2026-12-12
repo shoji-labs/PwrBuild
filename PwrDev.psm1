@@ -75,3 +75,6 @@ set-alias Edit-File $PSScriptRoot\Edit-File.ps1 -scope global
 Export-ModuleMember -Alias Edit-File
 set-alias ef Edit-File -scope global
 Export-ModuleMember -Alias ef
+
+set-alias New-BuildResponseFile $PSScriptRoot\New-BuildResponseFile.ps1 -scope global
+Export-ModuleMember -Alias New-BuildResponseFile
