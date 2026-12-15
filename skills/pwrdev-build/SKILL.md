@@ -94,7 +94,7 @@ A repo gets the file from `New-BuildResponseFile`. With it, a plain `dotnet buil
 ## Environment variables
 
 ```powershell
-$env:BUILD_CUSTOM_PARAM01  = "TV"                          # package name token, {0}
+$env:BUILD_CUSTOM_PARAM01  = "<package>"                   # package name token, {0}
 $env:BUILD_DEFAULT_TARGET  = "Apps\{0}\{0}Package"
 $env:BUILD_APPX_RECIPE     = ".\BuildResults\{0}-{1}\{2}Package\bin\{2}Package\{2}Package.build.appxrecipe"
                                                             # {0}=Configuration {1}=Platform {2}=package
@@ -103,7 +103,7 @@ $env:BUILD_APPX_RECIPE     = ".\BuildResults\{0}-{1}\{2}Package\bin\{2}Package\{
 A bare `dpb` equals:
 
 ```powershell
-dpb -UserParam01 TV -Target "Apps\TV\TVPackage" -Configuration Debug -Platform x64
+dpb -UserParam01 <package> -Target "Apps\<package>\<package>Package" -Configuration Debug -Platform x64
 ```
 
 ## WSL behaviour
