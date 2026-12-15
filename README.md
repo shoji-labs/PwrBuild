@@ -12,10 +12,10 @@ Install-Module PwrDev -Scope CurrentUser
 **From source:**
 ```powershell
 # PowerShell Core
-git clone https://github.com/ocalvo/PwrDev.git "$HOME\Documents\PowerShell\Modules\PwrDev"
+git clone https://github.com/shoji-labs/PwrDev.git "$HOME\Documents\PowerShell\Modules\PwrDev"
 
 # Windows PowerShell
-git clone https://github.com/ocalvo/PwrDev.git "$env:USERPROFILE\Documents\WindowsPowerShell\Modules\PwrDev"
+git clone https://github.com/shoji-labs/PwrDev.git "$env:USERPROFILE\Documents\WindowsPowerShell\Modules\PwrDev"
 ```
 
 Then in a PowerShell session:
@@ -149,4 +149,4 @@ Invoke-OnWindowsIfWsl  # at the top of any script that requires Windows tooling
 ## See Also
 
 - [CHANGELOG](CHANGELOG.md)
-- [GitHub repository](https://github.com/ocalvo/PwrDev)
+- [GitHub repository](https://github.com/shoji-labs/PwrDev)

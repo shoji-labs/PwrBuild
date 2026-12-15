@@ -85,7 +85,7 @@ A repo gets the file from `New-BuildResponseFile`. With it, a plain `dotnet buil
 
 - To show progress, print the last line of `.vs\build.log`
   (`Get-Content .vs\build.log -Tail 1`), never the console log.
-- For Oscar to watch, open a window through the port-24 interactive session
+- For the user to watch, open a window through the port-24 interactive session
   (a window started from the MCP session is invisible) that
   prints that one line every few seconds, one line after the other: no
   `Clear-Host`, no redraw. Selecting text in a console window pauses it until Esc.

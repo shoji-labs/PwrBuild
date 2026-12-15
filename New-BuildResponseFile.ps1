@@ -12,7 +12,7 @@
     New-BuildResponseFile
 
 .EXAMPLE
-    New-BuildResponseFile -Path X:\source\MyRepo -Force
+    New-BuildResponseFile -Path C:\src\MyRepo -Force
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
