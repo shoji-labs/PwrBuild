@@ -1,17 +1,17 @@
 ---
-name: pwrdev-build
-description: "Read before building, compiling, deploying or sideloading anything here, or when reading build errors. PwrDev wraps the toolchain - use build / dpb / Get-BuildErrors / goerror / ef and never invoke msbuild or dotnet build directly. Covers checking for .slnx before .sln, the BUILD_* environment variables, the hard rule that build output must never be piped through Out-String because it breaks MSBuild's terminal logger, WSL re-invocation on the Windows side, and why Edit-File.ps1 is sensitive and must be tested in three terminal contexts."
+name: pwrbuild-build
+description: "Read before building, compiling, deploying or sideloading anything here, or when reading build errors. PwrBuild wraps the toolchain - use build / dpb / Get-BuildErrors / goerror / ef and never invoke msbuild or dotnet build directly. Covers checking for .slnx before .sln, the BUILD_* environment variables, the hard rule that build output must never be piped through Out-String because it breaks MSBuild's terminal logger, WSL re-invocation on the Windows side, and why Edit-File.ps1 is sensitive and must be tested in three terminal contexts."
 ---
 
-# PwrDev - build and deploy
+# PwrBuild - build and deploy
 
 Build and deployment tooling for C++ and .NET. **Never invoke `msbuild` or
-`dotnet build` directly** - PwrDev wraps the correct toolchain, sets up the
+`dotnet build` directly** - PwrBuild wraps the correct toolchain, sets up the
 developer shell, and surfaces errors through `Get-BuildErrors`. This applies to
 Windows (MSBuild/vcxproj) and Android (Gradle) alike.
 
 **Check for a `.slnx` file** (the newer solution format) before falling back to
-`.sln`, and run `build` from the directory that contains it - PwrDev
+`.sln`, and run `build` from the directory that contains it - PwrBuild
 auto-detects. Example: `TVAppServices.slnx` is at the repo root, so run `build`
 there, not in a subdirectory.
 
@@ -46,7 +46,7 @@ ef src\foo.cpp 42
 
 ## Never pipe build output through `Out-String`
 
-**Do not pipe `build`, `dpb` or any PwrDev build command through `| Out-String`
+**Do not pipe `build`, `dpb` or any PwrBuild build command through `| Out-String`
 or `2>&1 | Out-String`.** These use MSBuild's terminal logger (`-tl`), which
 writes live output straight to the terminal; piping breaks it.
 

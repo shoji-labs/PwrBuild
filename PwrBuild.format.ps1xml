@@ -2,9 +2,9 @@
 <Configuration>
   <ViewDefinitions>
     <View>
-      <Name>PwrDev.BuildDiagnostic.Table</Name>
+      <Name>PwrBuild.BuildDiagnostic.Table</Name>
       <ViewSelectedBy>
-        <TypeName>PwrDev.BuildDiagnostic</TypeName>
+        <TypeName>PwrBuild.BuildDiagnostic</TypeName>
       </ViewSelectedBy>
       <TableControl>
         <AutoSize/>

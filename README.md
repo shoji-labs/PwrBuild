@@ -1,4 +1,4 @@
-# PwrDev
+# PwrBuild
 
 PowerShell module providing build, deploy, and error-navigation tooling for C++ and .NET projects in Visual Studio environments. Works natively on Windows and transparently bridges WSL to the Windows toolchain for builds that require it.
 
@@ -6,21 +6,21 @@ PowerShell module providing build, deploy, and error-navigation tooling for C++ 
 
 **From the PowerShell Gallery:**
 ```powershell
-Install-Module PwrDev -Scope CurrentUser
+Install-Module PwrBuild -Scope CurrentUser
 ```
 
 **From source:**
 ```powershell
 # PowerShell Core
-git clone https://github.com/shoji-labs/PwrDev.git "$HOME\Documents\PowerShell\Modules\PwrDev"
+git clone https://github.com/shoji-labs/PwrBuild.git "$HOME\Documents\PowerShell\Modules\PwrBuild"
 
 # Windows PowerShell
-git clone https://github.com/shoji-labs/PwrDev.git "$env:USERPROFILE\Documents\WindowsPowerShell\Modules\PwrDev"
+git clone https://github.com/shoji-labs/PwrBuild.git "$env:USERPROFILE\Documents\WindowsPowerShell\Modules\PwrBuild"
 ```
 
 Then in a PowerShell session:
 ```powershell
-Import-Module PwrDev
+Import-Module PwrBuild
 ```
 
 ## Core Commands
@@ -110,7 +110,7 @@ $env:BUILD_APPX_RECIPE     = ".\BuildResults\{0}-{1}\{2}Package\bin\{2}Package\{
 
 ## Developer Mode (Windows)
 
-Symlink creation during builds requires Windows Developer Mode. PwrDev provides helpers:
+Symlink creation during builds requires Windows Developer Mode. PwrBuild provides helpers:
 
 ```powershell
 # Check whether Developer Mode is enabled
@@ -149,4 +149,4 @@ Invoke-OnWindowsIfWsl  # at the top of any script that requires Windows tooling
 ## See Also
 
 - [CHANGELOG](CHANGELOG.md)
-- [GitHub repository](https://github.com/shoji-labs/PwrDev)
+- [GitHub repository](https://github.com/shoji-labs/PwrBuild)

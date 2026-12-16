@@ -44,7 +44,7 @@ jobs:
       - name: Validate module manifest
         shell: pwsh
         run: |
-          Test-ModuleManifest -Path ./PwrDev.psd1 -Verbose
+          Test-ModuleManifest -Path ./PwrBuild.psd1 -Verbose
 
       - name: Publish to PSGallery
         shell: pwsh

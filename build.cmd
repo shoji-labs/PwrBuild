@@ -1,2 +1,2 @@
 @echo off
-%__PSShell% -c "Import-Module PwrDev;build %* "
+%__PSShell% -c "Import-Module PwrBuild;build %* "

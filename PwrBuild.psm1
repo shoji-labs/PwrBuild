@@ -1,5 +1,5 @@
 
-Update-FormatData -PrependPath $PSScriptRoot\PwrDev.format.ps1xml
+Update-FormatData -PrependPath $PSScriptRoot\PwrBuild.format.ps1xml
 
 set-alias Get-RepoRoot $PSScriptRoot\Get-RepoRoot.ps1 -scope global
 Export-ModuleMember -Alias Get-RepoRoot
@@ -49,12 +49,12 @@ Export-ModuleMember -Alias msbuild
 set-alias test-build $PSScriptRoot\Test-Build.ps1 -scope global
 Export-ModuleMember -Alias test-build
 
-$global:_pwrdev_aliases = (
+$global:_pwrbuild_aliases = (
   'devenv',
   'deployapprecipe'
 )
 
-$global:_pwrdev_aliases |ForEach-Object {
+$global:_pwrbuild_aliases |ForEach-Object {
   $aliasName = $_
   set-alias $aliasName $PSScriptRoot\Execute-DevEnv.ps1 -scope global
   Export-ModuleMember -Alias $aliasName

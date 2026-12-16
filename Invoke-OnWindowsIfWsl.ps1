@@ -1,4 +1,4 @@
-﻿function Invoke-OnWindowsIfWsl {
+function Invoke-OnWindowsIfWsl {
     <#
     .SYNOPSIS
         When called from inside WSL, transparently re-invokes the caller on the Windows side.
@@ -60,17 +60,17 @@
     Write-Verbose "  WorkDir: $winDir"
     Write-Verbose "  Args   : $($passArgs -join ' ')"
 
-    # Import PwrDev using the Windows path of the already-loaded module so the script can find all
-    # PwrDev commands (Enter-VsShell, msbuild alias, etc.) without relying on the Windows profile.
-    $moduleFile = (Get-Module PwrDev -ErrorAction SilentlyContinue).Path
+    # Import PwrBuild using the Windows path of the already-loaded module so the script can find all
+    # PwrBuild commands (Enter-VsShell, msbuild alias, etc.) without relying on the Windows profile.
+    $moduleFile = (Get-Module PwrBuild -ErrorAction SilentlyContinue).Path
     $importCmd  = if ($moduleFile) {
         $winModule = (wslpath -w $moduleFile).Trim()
         "Import-Module '$winModule'"
     } else {
-        "Import-Module PwrDev -ErrorAction SilentlyContinue"
+        "Import-Module PwrBuild -ErrorAction SilentlyContinue"
     }
 
-    # Re-invoke on the Windows side: import PwrDev, set working directory, run the script.
+    # Re-invoke on the Windows side: import PwrBuild, set working directory, run the script.
     # Extra arguments passed after a -Command string are available as $args inside the command.
     # Wrap in try/catch to suppress the automatic terminating error that PS 7.4+ raises when a
     # native command exits with a non-zero code (PSNativeCommandUseErrorActionPreference).

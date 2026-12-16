@@ -1,4 +1,4 @@
-# Copilot Instructions — PwrDev
+# Copilot Instructions — PwrBuild
 
 ## PR Title and Commit Message Guidelines
 

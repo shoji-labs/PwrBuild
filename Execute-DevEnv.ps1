@@ -15,12 +15,12 @@ begin {
 }
 
 process {
-  Write-Verbose "Removing PwrDev Aliases that are not needed in DevShell"
-  $global:_pwrdev_aliases | ForEach-Object {
+  Write-Verbose "Removing PwrBuild Aliases that are not needed in DevShell"
+  $global:_pwrbuild_aliases | ForEach-Object {
     $aliasName = $_
     Remove-Item -Path "Alias:$aliasName" -Force -ErrorAction SilentlyContinue
   }
-  $global:_pwrdev_aliases = @()
+  $global:_pwrbuild_aliases = @()
 }
 
 end {

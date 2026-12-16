@@ -13,7 +13,7 @@ function ConvertTo-BuildDiagnostic {
         # MSBuild: [> ]path(line[,col]): error|warning CODE: message
         if ($Line -match '([^(>]+)\((\d+)(?:,(\d+))?\):\s*(error|warning)\s+(\w+):\s*(.+)') {
             return [PSCustomObject]@{
-                PSTypeName = 'PwrDev.BuildDiagnostic'
+                PSTypeName = 'PwrBuild.BuildDiagnostic'
                 Severity   = $Matches[4]
                 File       = (Get-Item $Matches[1].Trim() -ErrorAction SilentlyContinue) ?? $Matches[1].Trim()
                 LineNumber = [int]$Matches[2]
@@ -27,7 +27,7 @@ function ConvertTo-BuildDiagnostic {
         # Kotlin: e:|w: file:///path:line:col: error|warning: message
         if ($Line -match '^[ew]:\s+file:///(.+):(\d+):(\d+):\s*(error|warning):\s*(.+)') {
             return [PSCustomObject]@{
-                PSTypeName = 'PwrDev.BuildDiagnostic'
+                PSTypeName = 'PwrBuild.BuildDiagnostic'
                 Severity   = $Matches[4]
                 File       = (Get-Item $Matches[1] -ErrorAction SilentlyContinue) ?? $Matches[1]
                 LineNumber = [int]$Matches[2]
@@ -41,7 +41,7 @@ function ConvertTo-BuildDiagnostic {
         # C/C++ (clang via Gradle CMake): [C/C++: ]drive:/path:line:col: error|warning: message
         if ($Line -match '^(?:C/C\+\+:\s+)?([A-Za-z]:[/\\][^:]+):(\d+):(\d+):\s*(error|warning):\s*(.+)') {
             return [PSCustomObject]@{
-                PSTypeName = 'PwrDev.BuildDiagnostic'
+                PSTypeName = 'PwrBuild.BuildDiagnostic'
                 Severity   = $Matches[4]
                 File       = (Get-Item $Matches[1] -ErrorAction SilentlyContinue) ?? $Matches[1]
                 LineNumber = [int]$Matches[2]

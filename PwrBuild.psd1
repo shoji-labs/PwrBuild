@@ -1,5 +1,5 @@
 #
-# Module manifest for module 'PwrDev'
+# Module manifest for module 'PwrBuild'
 #
 #
 # Generated on: 4/14/2026
@@ -8,7 +8,7 @@
 @{
 
 # Script module or binary module file associated with this manifest.
-RootModule = 'PwrDev.psm1'
+RootModule = 'PwrBuild.psm1'
 
 # Version number of this module.
 ModuleVersion = '1.1.1' # x-release-please-version
@@ -106,13 +106,13 @@ PrivateData = @{
         # LicenseUri = ''
 
         # A URL to the main website for this project.
-        ProjectUri = 'https://github.com/shoji-labs/PwrDev'
+        ProjectUri = 'https://github.com/shoji-labs/PwrBuild'
 
         # A URL to an icon representing this module.
         # IconUri = ''
 
         # ReleaseNotes of this module
-        ReleaseNotes = 'See full history: https://github.com/shoji-labs/PwrDev/blob/main/CHANGELOG.md
+        ReleaseNotes = 'See full history: https://github.com/shoji-labs/PwrBuild/blob/main/CHANGELOG.md
 
 ## [1.0.23]
 - Renamed build.ps1 to Invoke-BuildTool.ps1 (build alias unchanged)
@@ -137,7 +137,7 @@ PrivateData = @{
 } # End of PrivateData hashtable
 
 # HelpInfo URI of this module
-HelpInfoURI = 'https://github.com/shoji-labs/PwrDev'
+HelpInfoURI = 'https://github.com/shoji-labs/PwrBuild'
 
 # Default prefix for commands exported from this module. Override the default prefix using Import-Module -Prefix.
 # DefaultCommandPrefix = ''
