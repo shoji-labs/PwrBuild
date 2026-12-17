@@ -96,6 +96,34 @@ Enter-VsShell
 
 Finds the latest Visual Studio installation (Enterprise → Professional → Community, 2022 → 2019) and loads its developer shell. Falls back to `dotnet msbuild` on Linux/macOS.
 
+### Binlog Drive
+
+On pwsh 7.6 and later, an MSBuild binary log mounts as a read-only drive whose
+tree is the one the [MSBuild Structured Log Viewer](https://msbuildlog.com)
+shows: the build, its evaluations, projects, targets, tasks, messages,
+properties, items, errors and warnings, plus an `Embedded Files` folder with the
+projects and imports the log carries. The log is read with the viewer's own
+library, [MSBuild.StructuredLogger](https://www.nuget.org/packages/MSBuild.StructuredLogger).
+
+```powershell
+Mount-BinLog                                   # the last build's log, as build:
+Get-ChildItem build:\                          # Kind, Duration, Result, Items, Name
+Get-ChildItem 'build:\app.csproj' | Where-Object Kind -eq Target | Sort-Object Duration -Descending
+Get-Content 'build:\app.csproj\CoreCompile\Csc'           # a task's command line and messages
+Get-Content 'build:\Embedded Files\C\src\app\app.csproj'  # a file the log embeds
+(Get-Item 'build:\app.csproj').Node            # the StructuredLogger node itself
+Dismount-BinLog build
+```
+
+- A node's name is the viewer's title, made path-safe: `:` `/` `\` become
+  look-alikes (`꞉` `∕` `⧵`), and long text is cut at 120 characters (Get-Content
+  has the whole text). Siblings with the same title are numbered: `Copy (2)`.
+- In [VTree](https://github.com/shoji-labs/VTree), `V` on a `.binlog` opens it
+  in the tree with a `Show = 'Container'` viewer entry calling `Mount-BinLog`.
+- The provider is compiled on the first import of a clone (it needs the .NET 10
+  SDK once); the Gallery package ships it built. Windows PowerShell 5.1 loads
+  the rest of PwrBuild without it.
+
 ## Environment Variables
 
 These control default `dpb` behavior and can be set in your profile:
@@ -145,6 +173,9 @@ Invoke-OnWindowsIfWsl  # at the top of any script that requires Windows tooling
 | `test-build` | Run incremental build benchmarks |
 | `Open-LastBinLog` | Open the last build `.binlog` in a viewer |
 | `New-BuildResponseFile` | Put `Directory.Build.rsp` at the repo root: every build writes its logs to `.vs` |
+| `Mount-BinLog` | Mount a `.binlog` as a drive, browsed as the Structured Log Viewer shows it (pwsh 7.6+) |
+| `Dismount-BinLog` | Remove a binlog drive |
+| `Test-BinLog` | Whether a file is an MSBuild binary log (by its bytes) |
 
 ## See Also
 

@@ -34,5 +34,47 @@
         </TableRowEntries>
       </TableControl>
     </View>
+    <!-- A node of a binlog drive: what it is, how long it took, and its name. -->
+    <View>
+      <Name>PwrBuild.BinLog.BinLogItem.Table</Name>
+      <ViewSelectedBy>
+        <TypeName>PwrBuild.BinLog.BinLogItem</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Kind</Label><Width>18</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Duration</Label><Width>10</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Result</Label><Width>6</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Items</Label><Width>6</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Name</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem><PropertyName>Kind</PropertyName></TableColumnItem>
+              <TableColumnItem>
+                <ScriptBlock>
+                  if ($null -ne $_.Duration) {
+                    if ($_.Duration.TotalSeconds -ge 1) { '{0:N2} s' -f $_.Duration.TotalSeconds } else { '{0:N0} ms' -f $_.Duration.TotalMilliseconds }
+                  }
+                </ScriptBlock>
+              </TableColumnItem>
+              <TableColumnItem>
+                <ScriptBlock>
+                  if ($true -eq $_.Succeeded) { 'ok' } elseif ($false -eq $_.Succeeded) { 'FAIL' }
+                </ScriptBlock>
+              </TableColumnItem>
+              <TableColumnItem>
+                <ScriptBlock>
+                  $count = $_.ChildCount
+                  if ($count -gt 0) { $count }
+                </ScriptBlock>
+              </TableColumnItem>
+              <TableColumnItem><PropertyName>Name</PropertyName></TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
   </ViewDefinitions>
 </Configuration>
