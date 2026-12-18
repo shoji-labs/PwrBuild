@@ -11,7 +11,7 @@
 RootModule = 'PwrBuild.psm1'
 
 # Version number of this module.
-ModuleVersion = '1.1.1' # x-release-please-version
+ModuleVersion = '2.0.0' # x-release-please-version
 
 # Supported PSEditions
 # CompatiblePSEditions = @()
