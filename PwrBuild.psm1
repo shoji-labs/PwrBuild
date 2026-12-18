@@ -78,3 +78,23 @@ Export-ModuleMember -Alias ef
 
 set-alias New-BuildResponseFile $PSScriptRoot\New-BuildResponseFile.ps1 -scope global
 Export-ModuleMember -Alias New-BuildResponseFile
+
+# The binlog drive (a compiled provider over MSBuild.StructuredLogger) needs
+# pwsh 7.6 or later; Windows PowerShell keeps everything above without it.
+# A clone builds lib/ on its first import; a failed build leaves the rest of
+# the module working.
+if ($PSVersionTable.PSVersion -ge [version]'7.6') {
+  $binLogBuild = Join-Path $PSScriptRoot 'src' 'PwrBuild.BinLog' 'Build-BinLogProvider.ps1'
+  $binLogAssembly = Join-Path $PSScriptRoot 'lib' 'PwrBuild.BinLog.dll'
+  try {
+    if (Test-Path -LiteralPath $binLogBuild) { & $binLogBuild }
+    if (-not (Get-PSProvider -PSProvider BinLog -ErrorAction Ignore)) {
+      Import-Module $binLogAssembly -Global
+    }
+    . (Join-Path $PSScriptRoot 'BinLog.ps1')
+    Export-ModuleMember -Function Test-BinLog, Mount-BinLog, Dismount-BinLog
+  }
+  catch {
+    Write-Warning "PwrBuild's binlog drive is unavailable: $($_.Exception.Message)"
+  }
+}

@@ -353,3 +353,9 @@ MigrationBackup/
 
 # The build response file template is part of the module
 !Directory.Build.rsp
+
+# The binlog provider, built by src/PwrBuild.BinLog/Build-BinLogProvider.ps1 on first import.
+/lib/
+# ...but the provider's folder, which *.binlog matches where git ignores case.
+!/src/PwrBuild.BinLog/
+!/tests/PwrBuild.BinLog.Tests/

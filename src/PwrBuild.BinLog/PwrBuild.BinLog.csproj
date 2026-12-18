@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    PwrBuild.BinLog: a read-only PowerShell provider over an MSBuild binary
+    log (.binlog). The log is read with MSBuild.StructuredLogger, the library
+    behind the MSBuild Structured Log Viewer, so the drive's tree is the
+    viewer's tree: the build, its evaluations, projects, targets, tasks,
+    messages, properties and items, plus the files the log embeds.
+
+    pwsh 7.6 or later only (net10.0). It compiles against the oldest 7.6
+    System.Management.Automation, so any 7.6.x loads it; the host provides the
+    engine. Windows PowerShell 5.1 keeps the rest of PwrBuild without it.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>PwrBuild.BinLog</AssemblyName>
+    <RootNamespace>PwrBuild.BinLog</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <!-- StructuredLogger and the MSBuild assemblies it reads with are copied into lib/. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PwrBuild.BinLog.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management.Automation" Version="7.6.0" PrivateAssets="all" ExcludeAssets="runtime;native" />
+    <!-- Compile-time pin of a package the 7.6.0 SMA pulls in with known advisories (NU1902/NU1903). -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="MSBuild.StructuredLogger" Version="2.3.269" />
+  </ItemGroup>
+
+</Project>

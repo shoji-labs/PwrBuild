@@ -29,6 +29,7 @@ there, not in a subdirectory.
 | `Confirm-DevMode` / `Setup-DevMode` | Check / enable Windows Developer Mode |
 | `test-build` | Incremental build benchmarks |
 | `Open-LastBinLog` | Open the last `.binlog` in a viewer |
+| `Mount-BinLog` | Mount a `.binlog` as a drive (see the `pwrbuild-binlog` skill) |
 | `New-BuildResponseFile` | Put `Directory.Build.rsp` (from `Templates\`) at the repo root and ignore `.vs` |
 | `Invoke-OnWindowsIfWsl` | Re-invoke a script on the Windows side from WSL |
 

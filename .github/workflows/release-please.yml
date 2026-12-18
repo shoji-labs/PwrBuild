@@ -41,6 +41,15 @@ jobs:
             throw 'PSGALLERY_API_KEY secret is not set. Configure it in repository Settings → Secrets.'
           }
 
+      # The Gallery package ships the binlog provider built: an installed copy
+      # has no git, so Build-BinLogProvider.ps1 takes its lib/ as final.
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build the binlog provider
+        run: dotnet build src/PwrBuild.BinLog/PwrBuild.BinLog.csproj -c Release -o lib
+
       - name: Validate module manifest
         shell: pwsh
         run: |
