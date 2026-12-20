@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.0](https://github.com/shoji-labs/PwrBuild/compare/v1.1.1...v2.0.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* the module is imported as PwrBuild, and its diagnostic type is PwrBuild.BuildDiagnostic.
+
+### Features
+
+* add New-BuildResponseFile and its Directory.Build.rsp template ([37bb7e2](https://github.com/shoji-labs/PwrBuild/commit/37bb7e23d6c59226180a2b6eb9f05f64753dab88))
+* mount an MSBuild binlog as a drive browsed like the Structured Log Viewer ([#1](https://github.com/shoji-labs/PwrBuild/issues/1)) ([447d5a8](https://github.com/shoji-labs/PwrBuild/commit/447d5a824ec19e9ef355187f2b3130a71ef77835))
+* rename the module to PwrBuild ([#26](https://github.com/shoji-labs/PwrBuild/issues/26)) ([5252136](https://github.com/shoji-labs/PwrBuild/commit/5252136640cb83013939f2238a3a83e1868a12bf))
+
+
+### Bug Fixes
+
+* **Enter-VsShell:** use native host/target arch instead of x86 default ([781e0d2](https://github.com/shoji-labs/PwrBuild/commit/781e0d2131127718ac96cf29b8d5fbe9aeac68cb))
+* open each command's docs page from Get-Help -Online ([#3](https://github.com/shoji-labs/PwrBuild/issues/3)) ([9c9fe90](https://github.com/shoji-labs/PwrBuild/commit/9c9fe905ebc0813c385656133b9e44587e83ddb3))
+* the module names Shoji Labs and holds no private data ([#25](https://github.com/shoji-labs/PwrBuild/issues/25)) ([76759b2](https://github.com/shoji-labs/PwrBuild/commit/76759b207a815d64282a8b7a486abdefb0a99aed))
+
 ## [1.1.1](https://github.com/shoji-labs/PwrDev/compare/v1.1.0...v1.1.1) (2026-10-18)
 
 
