@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.1](https://github.com/shoji-labs/PwrBuild/compare/v2.0.0...v2.0.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* publish PwrBuild again: its manifest listed a CLAUDE.md that no longer exists ([#4](https://github.com/shoji-labs/PwrBuild/issues/4)) ([c9c3705](https://github.com/shoji-labs/PwrBuild/commit/c9c370579e08e5da45d5598216218d2fb650bc9e))
+
 ## [2.0.0](https://github.com/shoji-labs/PwrBuild/compare/v1.1.1...v2.0.0) (2026-12-20)
 
 
