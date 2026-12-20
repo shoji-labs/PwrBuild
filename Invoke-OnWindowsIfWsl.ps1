@@ -18,8 +18,11 @@ function Invoke-OnWindowsIfWsl {
         The caller's $PSBoundParameters hashtable.
     .PARAMETER RemainingArgs
         Any extra positional/remaining arguments to forward.
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrbuild/invoke-onwindowsifwsl
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrbuild/invoke-onwindowsifwsl')]
     param(
         [Parameter(Mandatory)][string]$ScriptPath,
         [hashtable]$BoundParameters = @{},

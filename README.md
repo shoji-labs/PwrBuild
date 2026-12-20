@@ -2,6 +2,8 @@
 
 PowerShell module providing build, deploy, and error-navigation tooling for C++ and .NET projects in Visual Studio environments. Works natively on Windows and transparently bridges WSL to the Windows toolchain for builds that require it.
 
+**Documentation:** [shoji-labs.github.io/docs/pwrbuild](https://shoji-labs.github.io/docs/pwrbuild/). `Get-Help <command> -Online` opens a command's page.
+
 ## Installation
 
 **From the PowerShell Gallery:**

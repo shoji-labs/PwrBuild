@@ -12,8 +12,11 @@ function Test-BinLog {
         The file to test.
     .EXAMPLE
         Test-BinLog .vs\build.binlog
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrbuild/test-binlog
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrbuild/test-binlog')]
     [OutputType([bool])]
     param(
         [Parameter(Mandatory, Position = 0, ValueFromPipeline, ValueFromPipelineByPropertyName)]
@@ -78,8 +81,11 @@ function Mount-BinLog {
         Mount-BinLog .\msbuild.binlog -Name log
         Get-ChildItem 'log:\Evaluation'
         Get-Content 'log:\Embedded Files\C\src\app\app.csproj'
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrbuild/mount-binlog
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrbuild/mount-binlog')]
     [OutputType([System.Management.Automation.PSDriveInfo])]
     param(
         [Parameter(Position = 0, ValueFromPipeline, ValueFromPipelineByPropertyName)]
@@ -146,8 +152,11 @@ function Dismount-BinLog {
         Dismount-BinLog build
     .EXAMPLE
         Get-PSDrive -PSProvider BinLog | Dismount-BinLog
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrbuild/dismount-binlog
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrbuild/dismount-binlog')]
     param(
         [Parameter(Mandatory, Position = 0, ValueFromPipeline, ValueFromPipelineByPropertyName)]
         [Alias('Name')]
